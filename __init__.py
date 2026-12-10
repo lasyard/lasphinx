@@ -19,9 +19,13 @@ extensions = [
 
 extensions += [
     'ellipsis_to_vertical',
+    'forbidden_words',
     'lasyard_literalinclude',
     'mermaid_fence',
 ]
+
+forbidden_words = []
+forbidden_words_case_sensitive = False
 
 copybutton_prompt_is_regexp = True
 copybutton_prompt_text = r"^\$ |^# |^% "
