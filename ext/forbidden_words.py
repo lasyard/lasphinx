@@ -6,7 +6,7 @@ from sphinx.errors import ExtensionError
 logger = logging.getLogger(__name__)
 
 
-def check_doctree(app, doctree):
+def check_doctree(app, doctree, docname):
     words = app.config.forbidden_words
     if not words:
         return
@@ -27,11 +27,11 @@ def check_doctree(app, doctree):
             found = True
 
     if found:
-        raise ExtensionError(f"Forbidden words found in {doctree.document['source']}.")
+        raise ExtensionError(f"Forbidden words found in {docname}.")
 
 
 def setup(app):
     app.add_config_value("forbidden_words", [], "env")
     app.add_config_value("forbidden_words_case_sensitive", False, "env")
-    app.connect("doctree-read", check_doctree)
+    app.connect("doctree-resolved", check_doctree)
     return {"version": "1.0", "parallel_read_safe": True, "parallel_write_safe": True}
