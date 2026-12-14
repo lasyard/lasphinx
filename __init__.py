@@ -44,6 +44,8 @@ myst_enable_extensions = [
 
 myst_colon_fence_exact_match=True
 myst_dmath_allow_labels=True
+myst_dmath_allow_space=False
+myst_dmath_allow_digits=False
 
 myst_substitutions = {
     "ai_main": '[🤖以下内容为人工智能生成 | AI Generated Contents]{.badge}',
